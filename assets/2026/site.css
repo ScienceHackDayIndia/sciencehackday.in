@@ -253,7 +253,7 @@ strong { font-weight: 600; }
 .people-list li { font-weight: 500; }
 
 /* ---------------------------------------------------------- theme */
-.strip-fig { max-width: 15rem; margin-inline: auto; }
+.strip-fig { width: 100%; max-width: 15rem; margin-inline: auto; }
 .theme-teaser { align-items: center; }
 @media (min-width: 820px) {
   .theme-teaser { grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); }
