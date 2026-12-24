@@ -1,18 +1,16 @@
-// const markdownIt = require("markdown-it")();
+// Archived build of the Science Hack Day India 2025 website.
+// Served from https://sciencehackdayindia.github.io/2025/ — every internal
+// link and asset must go through the `url` filter so it picks up pathPrefix.
 
 module.exports = function(eleventyConfig) {
-  // Output directory: _site
-
   // Copy `assets/` to `_site/assets`
   eleventyConfig.addPassthroughCopy("assets");
-  eleventyConfig.addPassthroughCopy("CNAME");
+  // .nojekyll so GitHub Pages serves the files as-is.
+  // NOTE: CNAME is intentionally NOT copied — the archive must not claim
+  // the sciencehackday.in custom domain.
+  eleventyConfig.addPassthroughCopy(".nojekyll");
 
-  // Custom filters
-  // eleventyConfig.addAsyncFilter("contactHTMLize", async function(value) {
-  //   return markdownIt.renderInline(value);
-  // });
-
-  // return {
-	// 	pathPrefix: "/2024/",
-	// };
+  return {
+    pathPrefix: "/2025/",
+  };
 };

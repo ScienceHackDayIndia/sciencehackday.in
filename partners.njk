@@ -9,7 +9,7 @@ title: Partners
     {% if item.type == "organizing" %}
       <li class="sponsor-item">
         <a href="{{ item.url }}">
-          <img src="{{ item.image }}" alt="{{ item.name }}" />
+          <img src="{{ item.image | url }}" alt="{{ item.name }}" />
         </a>
       </li>
     {% endif %}
@@ -21,7 +21,7 @@ title: Partners
     {% if item.type == "community" %}
       <li class="sponsor-item">
         <a href="{{ item.url }}">
-          <img src="{{ item.image }}" alt="{{ item.name }}" />
+          <img src="{{ item.image | url }}" alt="{{ item.name }}" />
         </a>
       </li>
     {% endif %}

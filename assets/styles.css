@@ -25,16 +25,6 @@ body {
   font-weight: 300;
 }
 
-.star-bg {
-  background-image: url(/assets/images/bg_star.jpeg);
-  background-size: cover;
-  background-position-x: right;
-}
-
-.star-bg > main {
-  background-color: #03030368;
-}
-
 /* Hide focus styles if they're not needed, for example,
 when an element receives focus via the mouse. */
 :focus:not(:focus-visible):not(.primary-btn) {
