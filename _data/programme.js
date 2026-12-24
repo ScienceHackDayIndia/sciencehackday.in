@@ -18,11 +18,11 @@ for (const raw of schedule.items) {
     item.title = `Panel Discussion: ${panel.title}`;
     item.subtitle = panel.subtitle;
   }
-  if (item.kind === "qa") {
-    // Q&A belongs to the talk immediately before it.
+  if (item.kind === "break") {
+    // A short break is shown attached to the talk immediately before it.
     const prev = items[items.length - 1];
-    if (!prev || prev.kind !== "talk") throw new Error("schedule.js: Q&A must follow a talk");
-    prev.qa = item.time;
+    if (!prev || prev.kind !== "talk") throw new Error("schedule.js: a break must follow a talk");
+    prev.followedBy = { title: item.title, time: item.time };
     continue;
   }
   items.push(item);
@@ -36,7 +36,7 @@ module.exports = {
   note: schedule.note,
   items,
   // Talks in programme order, with their slot.
-  talks: talkSlots.map((slot) => ({ id: slot.talk, ...talks[slot.talk], time: slot.time, qa: slot.qa })),
+  talks: talkSlots.map((slot) => ({ id: slot.talk, ...talks[slot.talk], time: slot.time, followedBy: slot.followedBy })),
   panelTime: find("panel").time,
   demo: find("demo"),
 };

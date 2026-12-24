@@ -10,7 +10,7 @@ description: Invited talks and the AI panel discussion at Science Hack Day India
   <ol class="talk-detail-list">
     {%- for t in programme.talks %}
     <li id="talk-{{ t.id }}">
-      <p class="talk-time"><time>{{ t.time }}</time>{% if t.qa %} · Q&amp;A {{ t.qa }}{% endif %}</p>
+      <p class="talk-time"><time>{{ t.time }}</time>{% if t.followedBy %} · {{ t.followedBy.title }} {{ t.followedBy.time }}{% endif %}</p>
       <p class="talk-speaker">{{ t.speaker }}</p>
       <h3 class="talk-title">{{ t.title }}</h3>
       <p class="talk-summary">{{ t.summary }}</p>

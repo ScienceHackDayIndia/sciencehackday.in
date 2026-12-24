@@ -14,8 +14,8 @@ description: Programme for Science Hack Day India 2026, Saturday 26 December 202
       {%- if item.kind == "talk" %}
       <h2 class="timeline-title"><a href="{{ ('/speakers/#talk-' + item.talk) | url }}">{{ item.title }}</a></h2>
       <p class="timeline-speaker">{{ item.speaker }}</p>
-      {%- if item.qa %}
-      <p class="timeline-qa"><span class="qa-label">Q&amp;A</span> <time>{{ item.qa }}</time></p>
+      {%- if item.followedBy %}
+      <p class="timeline-qa"><span class="qa-label">{{ item.followedBy.title }}</span> <time>{{ item.followedBy.time }}</time></p>
       {%- endif %}
       {%- elif item.kind == "demo" %}
       <h2 class="timeline-title">{{ item.title }}</h2>
