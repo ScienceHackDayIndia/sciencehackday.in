@@ -17,8 +17,8 @@
   --font-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --wrap: 72rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
+  --wrap: 80rem;   /* max content width: 1280px */
+  --gutter: clamp(1rem, 4vw, 3rem);
   --space: clamp(3.5rem, 8vw, 6.5rem);
   color-scheme: dark;
 }
@@ -50,7 +50,7 @@ h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
 p + p { margin-top: 1em; }
 strong { font-weight: 600; }
 
-.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.wrap { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .section { margin-top: var(--space); }
 .muted { color: var(--muted); }
 .small { font-size: 0.9rem; }
@@ -214,6 +214,8 @@ strong { font-weight: 600; }
   .split { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 }
 .wrap.split { margin-top: var(--space); }
+/* Keep paragraphs at a comfortable reading width in the wider columns. */
+.split p, .panel-feature p, .register p { max-width: 42em; }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
 .section-head h2 { margin-bottom: 0; }
 
@@ -225,7 +227,7 @@ strong { font-weight: 600; }
 /* ---------------------------------------------------------- talks */
 .talk-list {
   list-style: none; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
   border-top: 1px solid var(--rule);
 }
 .talk-list li { padding: 1.5rem 2rem 1.5rem 0; border-bottom: 1px solid var(--rule); }
