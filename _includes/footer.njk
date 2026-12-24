@@ -1,22 +1,35 @@
 <footer class="site-footer">
-  <nav aria-label="Social" class="site-link">
-    <h2 class="footer-header">Connect with us</h2>
-    <ul class="nav-footer">
-      {% for item in sociallinks %}
-        <li><a href="{{ item.url }}">{{ item.name }}</a></li>
-      {% endfor %}
-    </ul>
-  </nav>
-  <nav aria-label="Footer" class="site-link">
-    <h2 class="footer-header">Other links</h2>
-    <ul class="nav-footer">
-      {% for item in footernav %}
-        <li><a href="{{ item.url }}">{{ item.name }}</a></li>
-      {% endfor %}
-    </ul>
-  </nav>
-  <p class="footer-tech">
-    built with
-    <a href="https://www.11ty.dev/" rel="noopener">eleventy</a>
-  </p>
+  <div class="wrap">
+    <p class="prime-rule" aria-hidden="true">{% for p in primes %}{{ p }} {% endfor %}…</p>
+    <div class="footer-grid">
+      <section aria-labelledby="f-org">
+        <h2 id="f-org" class="footer-heading">Organised by</h2>
+        <a href="{{ '/venue/' | url }}" class="footer-org">
+          <img src="{{ site.organiser.logo | url }}" alt="{{ site.organiser.name }}" width="200" height="90" loading="lazy">
+        </a>
+        <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      </section>
+      <nav aria-labelledby="f-editions">
+        <h2 id="f-editions" class="footer-heading">Previous editions</h2>
+        <ul class="year-list">
+          {%- for e in editions %}
+          <li><a href="{{ e.url }}">{{ e.year }}</a></li>
+          {%- endfor %}
+        </ul>
+        <p><a href="{{ '/archive/' | url }}">All editions →</a></p>
+      </nav>
+      <nav aria-labelledby="f-social">
+        <h2 id="f-social" class="footer-heading">Connect</h2>
+        <ul class="plain-list">
+          {%- for item in sociallinks %}
+          <li><a href="{{ item.url }}" rel="noopener">{{ item.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-meta">
+      Science Hack Day India 2026 · <a href="{{ '/coc/' | url }}">Code of Conduct</a> ·
+      Artwork computed with <a href="https://mpmath.org/">mpmath</a> · Built with <a href="https://www.11ty.dev/">Eleventy</a>
+    </p>
+  </div>
 </footer>

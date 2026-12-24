@@ -1,10 +1,11 @@
 ---
 layout: base.njk
 ---
-<div class="page-title-section">
-  <h1 id="title" class="page-title">{{ title }}</h1>
-  <img src="{{ "/assets/images/page.png" | url }}" alt="" class="hero-img"/>
-</div>
-<div class="container section-dark">
+<header class="page-head wrap">
+  {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+  <h1>{{ title }}</h1>
+  {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
+</header>
+<div class="wrap page-body">
   {{ content | safe }}
 </div>

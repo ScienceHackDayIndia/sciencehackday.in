@@ -1,0 +1,22 @@
+---
+layout: page.njk
+title: Previous Editions
+eyebrow: Archive
+lede: Every Science Hack Day India has had its own website and its own look. They're all still online, just as they were.
+description: Websites from every previous Science Hack Day India.
+permalink: /archive/
+---
+<ul class="edition-list">
+  {%- for e in editions %}
+  <li>
+    <a class="edition-year" href="{{ e.url }}">{{ e.year }}</a>
+    <span class="edition-links">
+      <a href="{{ e.url }}">Website</a> · <a href="{{ e.repo }}" rel="noopener">Source</a>
+    </span>
+  </li>
+  {%- endfor %}
+</ul>
+<p class="muted">
+  Each site is kept in its own read-only repository under
+  <a href="https://github.com/ScienceHackDayIndia">github.com/ScienceHackDayIndia</a>.
+</p>

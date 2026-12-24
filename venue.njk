@@ -1,0 +1,46 @@
+---
+layout: page.njk
+title: Venue
+eyebrow: Where
+eleventyComputed:
+  lede: "{{ site.venue.name }}, Belgaum (Belagavi), Karnataka."
+description: How to reach Makerspace Belgaum for Science Hack Day India 2026.
+---
+<div class="split">
+  <section aria-labelledby="address">
+    <h2 id="address">Address</h2>
+    <address class="address">
+      <strong>{{ site.venue.name }}</strong><br>
+      {%- for line in site.venue.address %}
+      {{ line }}<br>
+      {%- endfor %}
+    </address>
+    <p><a class="link-arrow" href="{{ site.venue.mapUrl }}" rel="noopener">Open in OpenStreetMap</a></p>
+    <dl class="fact-list fact-list-stacked">
+      <div><dt>Date</dt><dd>{{ site.date.display }}</dd></div>
+      <div><dt>Time</dt><dd>{{ site.time.display }}</dd></div>
+      <div><dt>Included</dt><dd>Breakfast, lunch and high tea</dd></div>
+    </dl>
+  </section>
+  <section aria-labelledby="hosts">
+    <h2 id="hosts">Hosted by</h2>
+    <img class="venue-logo" src="{{ site.organiser.logo | url }}" alt="{{ site.organiser.name }}" width="320" height="144">
+  </section>
+</div>
+
+<section class="prose section" aria-labelledby="reach">
+  <h2 id="reach">Getting to Belgaum</h2>
+  <h3>By road</h3>
+  <p>
+    Belagavi (Belgaum) is on National Highway 4, about 500 km from Mumbai and from Bengaluru,
+    300 km from Pune and 550 km from Hyderabad. Overnight buses run from all of these cities.
+    Goa is about 130 km away, two to three hours by road.
+  </p>
+  <h3>By train</h3>
+  <p>Belgaum railway station (code BGM) has overnight trains from Bengaluru and Mumbai.</p>
+  <h3>By air</h3>
+  <p>
+    Belagavi Airport (IXG) at Sambra is about 10 km from the city and has regular flights from
+    Bengaluru, Mumbai, Pune, Hyderabad and Ahmedabad.
+  </p>
+</section>

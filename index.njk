@@ -1,42 +1,137 @@
 ---
 layout: base.njk
-
+bodyClass: home
 ---
-
-<div class="hero-section">
-  <!-- <div class="illustration">
-    <img class="illustration-moon" alt="" src="/assets/images/moon.jpg">
-  </div> -->
-  <div class=hero-header>
-    <h1 class="hero-title">Science Hack Day India</h1>
-    <img src="{{ "/assets/images/hero-trans.png" | url }}" alt="" class="hero-img"/>
-    <p class="hero-info">
-      December 26 - 28, 2025<br/>
-      Belgaum, India
-    </p>
-  </div>
-
-  <!-- Registration / Ticket link gets added below -->
-  <div class="hero-cta">
-    <a class="primary-btn" target="_blank" rel="noreferrer" href="https://konfhub.com/science-hack-day-india-2025">
-      Register
-    </a>
-  </div>
-</div>
-<section class="about-section">
-  <h2 class="section-title">What is Science Hack Day?</h2>
-  <div class="flex-container">
-    <div class="text-container">
-      <p>
-        Science Hack Day is a three-day event where anyone excited about making weird,
-        silly or serious things with science comes together in the same physical space
-        to see what they can prototype within 36 consecutive hours. Designers, developers,
-        artists, scientists and people from any background are welcome to attend – no
-        experience in science or hacking is necessary, just an insatiable curiosity.
-        The event is organized by volunteers, and supported via sponsors. SHD India
-        2025 will be our 8th annual event!
+{%- set talksShown = talks | confirmed %}
+{%- set talksPending = talks | pendingCount %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">{{ site.date.display }} · {{ site.venue.name }}</p>
+      <h1>Science Hack Day India <span class="accent-year">2026</span></h1>
+      <p class="tagline">{{ site.tagline }}</p>
+      <p class="hero-lede">
+        A special one-day edition: five invited talks, a panel on AI, and a day of
+        conversations with scientists, makers, educators, students and anyone who
+        likes asking questions.
+      </p>
+      <p class="hero-actions">
+        <a class="btn" href="{{ site.registration.url }}" rel="noopener">Register · {{ site.registration.fee }}</a>
+        <a class="link-arrow" href="{{ '/speakers/' | url }}">Meet the speakers</a>
       </p>
     </div>
-    <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lXkqKo1Ko3E" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+    <figure class="hero-art">
+      {% include "svg/zeta-trajectory.svg" %}
+      <figcaption>
+        <span class="math">ζ(½ + <i>it</i>)</span> for 0 ≤ <i>t</i> ≤ {{ zeta.t_max }}, computed, not drawn.
+        Each pass through the centre is a zero of the zeta function.
+        <a href="{{ '/about/#theme' | url }}">What am I looking at?</a>
+      </figcaption>
+    </figure>
   </div>
+</section>
+
+<section class="facts wrap" aria-label="Event details">
+  <dl class="fact-list">
+    <div><dt>Date</dt><dd>{{ site.date.display }}</dd></div>
+    <div><dt>Time</dt><dd>{{ site.time.display }}</dd></div>
+    <div><dt>Venue</dt><dd><a href="{{ '/venue/' | url }}">{{ site.venue.name }}</a></dd></div>
+    <div><dt>Ticket</dt><dd>{{ site.registration.fee }}, meals included</dd></div>
+  </dl>
+</section>
+
+<section class="wrap split" aria-labelledby="about-title">
+  <div>
+    <h2 id="about-title">A day of ideas, conversations and community</h2>
+    <p>
+      This year Science Hack Day India comes to Makerspace Belgaum in a new format.
+      Instead of a weekend-long hackathon, we're spending one day together: talks that
+      range from bamboo and traditional architecture to stars, hardware and artificial
+      intelligence, followed by an open, candid panel.
+    </p>
+    <p>
+      The edition is small and intimate, but the spirit is unchanged: openness,
+      creativity, collaboration and learning from one another.
+    </p>
+    <p><strong>{{ site.audience }}.</strong> {{ site.noBackground }}</p>
+  </div>
+  <div>
+    <h3 class="minor-heading">What to expect</h3>
+    <ul class="tick-list">
+      {%- for item in site.expect %}
+      <li>{{ item }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="minds-title">
+  <div class="section-head">
+    <h2 id="minds-title">Meet the minds</h2>
+    <a class="link-arrow" href="{{ '/speakers/' | url }}">All talks</a>
+  </div>
+  <ol class="talk-list">
+    {%- for t in talksShown %}
+    <li>
+      <p class="talk-speaker">{{ t.speaker }}</p>
+      <h3 class="talk-title">{{ t.title }}</h3>
+      <p>{{ t.summary }}</p>
+    </li>
+    {%- endfor %}
+    {%- if talksPending %}
+    <li class="talk-tba">
+      <p class="talk-speaker">{{ talksPending }} more {{ "talk" if talksPending == 1 else "talks" }}</p>
+      <h3 class="talk-title">To be announced</h3>
+    </li>
+    {%- endif %}
+  </ol>
+</section>
+
+<section class="wrap section" aria-labelledby="panel-title">
+  <div class="panel-feature">
+  <p class="eyebrow">Panel discussion · {{ panel.time }}</p>
+  <h2 id="panel-title">{{ panel.title }}</h2>
+  <p class="lede">{{ panel.subtitle }} {{ panel.question }}</p>
+  <p class="people">
+    {{ panel.panelists | join(" · ") }}<br>
+    <span class="muted">Moderated by {{ panel.moderator }}</span>
+  </p>
+  <p><a class="link-arrow" href="{{ '/speakers/#panel' | url }}">About the panel</a></p>
+  </div>
+</section>
+
+<section class="wrap section split theme-teaser" aria-labelledby="theme-title">
+  <figure class="strip-fig">
+    {% include "svg/critical-strip.svg" %}
+  </figure>
+  <div>
+    <p class="eyebrow">The story behind the theme</p>
+    <h2 id="theme-title">Primes, zeta and an open question</h2>
+    <p>
+      The prime numbers look random, yet their distribution is tied to the zeros of a single
+      function, the Riemann zeta function. In 1859 Bernhard Riemann conjectured that all of its
+      non-trivial zeros lie on one straight line. More than 160 years later, nobody has proved or
+      disproved it.
+    </p>
+    <p>
+      The figure shows the first {{ zeta.zeros | length }} zeros, at their computed heights,
+      on that line.
+    </p>
+    <p><a class="link-arrow" href="{{ '/about/#theme' | url }}">Read the story</a></p>
+  </div>
+</section>
+
+{% include "register.njk" %}
+
+<section class="wrap section editions" aria-labelledby="editions-title">
+  <div class="section-head">
+    <h2 id="editions-title">Previous editions</h2>
+    <a class="link-arrow" href="{{ '/archive/' | url }}">Archive</a>
+  </div>
+  <p>Every Science Hack Day India has its own website. They're all still online.</p>
+  <ul class="year-list year-list-large">
+    {%- for e in editions %}
+    <li><a href="{{ e.url }}">{{ e.year }}</a></li>
+    {%- endfor %}
+  </ul>
 </section>

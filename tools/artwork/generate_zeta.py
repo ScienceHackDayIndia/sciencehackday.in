@@ -167,7 +167,7 @@ parts.append('</svg>')
 primes = [p for p in range(2, PRIME_X_MAX + 1) if all(p % d for d in range(2, int(p ** .5) + 1))]
 PW, PH = 1000, 360
 ML, MB, MT = 40, 34, 14
-px = lambda x: ML + x / PRIME_X_MAX * (PW - ML - 10)
+px = lambda x: ML + x / PRIME_X_MAX * (PW - ML - 30)
 pmax = len(primes) + 6
 py = lambda y: PH - MB - y / pmax * (PH - MB - MT)
 step = [(0, 0)]
@@ -180,7 +180,7 @@ parts = [svg_open(PW, PH, "ps-title", "ps-desc", "prime-staircase"),
          f'<desc id="ps-desc">A staircase showing π(x), the number of primes up to x, for x up to '
          f'{PRIME_X_MAX}: it steps up by one at each prime. A smooth curve, li(x) − li(2), runs '
          f'close to it. There are {len(primes)} primes up to {PRIME_X_MAX}.</desc>',
-         f'<line class="ps-axis" x1="{ML}" y1="{py(0):.1f}" x2="{PW - 10}" y2="{py(0):.1f}"/>',
+         f'<line class="ps-axis" x1="{ML}" y1="{py(0):.1f}" x2="{px(PRIME_X_MAX):.1f}" y2="{py(0):.1f}"/>',
          f'<path class="ps-li" d="{path_d(li_pts, px, py)}"/>',
          f'<path class="ps-pi" d="{path_d(step, px, py)}"/>']
 for p in primes:

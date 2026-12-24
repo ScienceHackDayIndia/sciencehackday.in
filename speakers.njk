@@ -1,0 +1,56 @@
+---
+layout: page.njk
+title: Speakers & Demos
+eyebrow: Meet the minds
+lede: Five invited talks and a panel discussion, all on Saturday, 26 December, at Makerspace Belgaum.
+description: Invited talks and the AI panel discussion at Science Hack Day India 2026.
+---
+{%- set talksShown = talks | confirmed %}
+{%- set talksPending = talks | pendingCount %}
+<section aria-labelledby="talks">
+  <h2 id="talks">Invited talks</h2>
+  <ol class="talk-detail-list">
+    {%- for t in talksShown %}
+    <li>
+      <p class="talk-speaker">{{ t.speaker }}</p>
+      <h3 class="talk-title">{{ t.title }}</h3>
+      <p class="talk-summary">{{ t.summary }}</p>
+      <p>{{ t.abstract }}</p>
+      {%- if t.time %}<p class="muted">{{ t.time }}</p>{% endif %}
+    </li>
+    {%- endfor %}
+    {%- if talksPending %}
+    <li class="talk-tba">
+      <p class="talk-speaker">{{ talksPending }} more {{ "talk" if talksPending == 1 else "talks" }}</p>
+      <h3 class="talk-title">To be announced</h3>
+      <p class="muted">Details coming soon.</p>
+    </li>
+    {%- endif %}
+  </ol>
+</section>
+
+<section class="panel-feature section" aria-labelledby="panel">
+  <p class="eyebrow">Panel discussion · {{ panel.time }}</p>
+  <h2 id="panel">{{ panel.title }}</h2>
+  <p class="lede">{{ panel.subtitle }} {{ panel.question }}</p>
+  <p class="prose">{{ panel.description }}</p>
+  <div class="split">
+    <div>
+      <h3 class="minor-heading">Panelists</h3>
+      <ul class="plain-list people-list">
+        {%- for p in panel.panelists %}<li>{{ p }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h3 class="minor-heading">Moderator</h3>
+      <ul class="plain-list people-list"><li>{{ panel.moderator }}</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="demos">
+  <h2 id="demos">Demos</h2>
+  <p class="muted">Demo details will be announced here.</p>
+</section>
+
+{% include "register.njk" %}

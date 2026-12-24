@@ -1,31 +1,8 @@
 module.exports = [
-    {
-        "name": "About",
-        "url": "/about/"
-    },
-    {
-        "name": "Schedule",
-        "url": "/schedule"
-    },
-    // {
-    //     "name": "Projects",
-    //     "url": "/projects/"
-    // },
-    {
-        "name": "Workshop",
-        "url": "/workshop/"
-    },
-    {
-        "name": "Partners",
-        "url": "/partners/"
-    },
-    {
-        "name": "CoC",
-        "url": "/coc/"
-    },
-    {
-        "name": "Register",
-        "type": "primary",
-        "url": "https://konfhub.com/science-hack-day-india-2025"
-    },
+  { name: "About", url: "/about/" },
+  { name: "Speakers", url: "/speakers/" },
+  { name: "Schedule", url: "/schedule/" },
+  { name: "Venue", url: "/venue/" },
+  { name: "Archive", url: "/archive/" },
+  { name: "CoC", url: "/coc/" },
 ];

@@ -1,38 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set pageTitle = (title + " · " + site.title) if title else (site.title + " — " + site.tagline) %}
+  {%- set pageDesc = description or site.description %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDesc }}">
+  <meta name="theme-color" content="#0b1030">
+  <link rel="canonical" href="{{ page.url | absolute(site.url) }}">
 
-  <title>{% if title %}{{ title | e }} - {%endif%}Science Hack Day India 2025</title>
-  <meta name="theme-color" content="#3c396d">
-
-  <!-- Search Engine -->
-  <meta name="description" content="Science Hack Day is a two-day event where anyone excited about making weird, silly or serious things with science comes together in the same physical space to see what they can prototype within 30 consecutive hours.">
-  <meta property="og:title" content="{% if title %}{{ title | e }} - {%endif%}Science Hack Day India 2025">
-  <meta property="og:description" content="Science Hack Day is a two-day event where anyone excited about making weird, silly or serious things with science comes together in the same physical space to see what they can prototype within 30 consecutive hours.">
-  <meta property="og:image" content="https://sciencehackday.in/assets/images/shdbelgaumwhite.png">
-  <meta property="og:image:alt" content="Science Hack Day India logo">
-  <meta property="og:locale" content="en_GB">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDesc }}">
+  <meta property="og:url" content="{{ page.url | absolute(site.url) }}">
+  <meta property="og:image" content="{{ '/assets/2026/og-image.jpg' | absolute(site.url) }}">
+  <meta property="og:image:alt" content="The path of the Riemann zeta function drawn in amber and violet on midnight blue">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:url" content="https://sciencehackday.in">
-  <link rel="canonical" href="https://sciencehackday.in">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="{{ "/assets/styles.css" | url }}" />
-  <link rel="icon" href="{{ "/assets/images/favicon.ico" | url }}">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/2026/site.css' | url }}">
+  <link rel="icon" href="{{ '/assets/images/favicon.ico' | url }}">
 </head>
-<body class={{ class }}>
+<body class="{{ bodyClass }}">
   {% include "header.njk" %}
-
-  <main class="site-content" id="content">
+  <main id="content">
     {{ content | safe }}
   </main>
-
   {% include "footer.njk" %}
 </body>
 </html>

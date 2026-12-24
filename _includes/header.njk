@@ -1,20 +1,17 @@
+<a href="#content" class="skip-link">Skip to content</a>
 <header class="site-header">
-  <a href="#content" class="skip-link">Skip to content</a>
-  <nav class="nav mainnav" aria-label="Main">
-    <a href="{{ "/" | url }}" class="homelink">
-      <img src="{{ "/assets/images/shdbelgaumwhite.png" | url }}" alt="Home page" />
+  <div class="wrap header-inner">
+    <a href="{{ '/' | url }}" class="brand" {% if page.url == '/' %}aria-current="page"{% endif %}>
+      <img src="{{ '/assets/2026/shd-logo.png' | url }}" alt="" width="40" height="39">
+      <span class="brand-text">SHD India <span class="brand-year">2026</span></span>
     </a>
-    <ol class="nav__items">
-      {% for item in mainnav %}
-      <li class="nav__item">
-        <a
-          href="{{ item.url | url }}"
-          class="nav__link {% if item.type == 'primary' %}primary{% endif %}"
-          {% if item.url === page.url or (item.url !== '/' and item.url in page.url)  %}aria-current="page"{% endif %}>
-          {{ item.name }}
-        </a>
-      </li>
-      {% endfor %}
-    </ol>
-  </nav>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        {%- for item in mainnav %}
+        <li><a href="{{ item.url | url }}"{% if page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
+        {%- endfor %}
+        <li><a class="nav-register" href="{{ site.registration.url }}" rel="noopener">Register</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
