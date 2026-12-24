@@ -232,7 +232,14 @@ strong { font-weight: 600; }
 .talk-speaker { color: var(--cyan); font-size: 0.9rem; font-weight: 500; }
 .talk-title { font-size: 1.3rem; margin: 0.35rem 0 0.4rem; }
 .talk-list p:not(.talk-speaker) { color: var(--muted); }
-.talk-tba .talk-speaker, .talk-tba .talk-title { color: var(--muted); font-weight: 500; }
+.talk-time { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin-bottom: 0.35rem; }
+.talk-title a { color: inherit; text-decoration: none; }
+.talk-title a:hover { color: var(--cyan); text-decoration: underline; }
+.talk-detail-list li { scroll-margin-top: 1.5rem; }
+.demo-feature { border-left: 2px solid var(--violet); padding-left: clamp(1.25rem, 3vw, 2.5rem); scroll-margin-top: 1.5rem; }
+.demo-feature .eyebrow { color: var(--violet); }
+.demo-feature .lede { margin-bottom: 1.5rem; }
+.demo-list { list-style: none; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 
 .talk-detail-list { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
 .talk-detail-list li { padding-block: 2rem; border-bottom: 1px solid var(--rule); max-width: 46em; }
@@ -284,17 +291,34 @@ strong { font-weight: 600; }
 /* ---------------------------------------------------------- timeline */
 .timeline { list-style: none; padding: 0; border-left: 1px solid var(--rule); margin-left: 0.4rem; max-width: 48rem; }
 .timeline-item { position: relative; padding: 0 0 2.25rem 2rem; display: grid; gap: 0.25rem 2rem; }
-@media (min-width: 640px) { .timeline-item { grid-template-columns: 9rem 1fr; } }
+@media (min-width: 640px) { .timeline-item { grid-template-columns: 11.5rem 1fr; } }
+.timeline-time time { white-space: nowrap; }
 .timeline-item::before {
   content: ""; position: absolute; left: -5px; top: 0.55rem;
   width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--cyan);
 }
-.timeline-item.kind-panel::before, .timeline-item.kind-talks::before { background: var(--amber); border-color: var(--amber); }
+.timeline-item.kind-panel::before, .timeline-item.kind-talk::before { background: var(--amber); border-color: var(--amber); }
 .timeline-time { font-family: var(--font-mono); font-size: 0.95rem; color: var(--cyan); padding-top: 0.15rem; }
 .timeline-title { font-size: 1.15rem; margin-bottom: 0.5rem; }
 .timeline-body p, .timeline-body li { color: var(--muted); }
 .timeline-body strong { color: var(--ink); font-weight: 500; }
-.timeline + .muted { margin-top: 0.5rem; }
+.timeline-title a { color: var(--ink); text-decoration: none; }
+.timeline-title a:hover { color: var(--cyan); text-decoration: underline; }
+.timeline-speaker { color: var(--cyan) !important; font-weight: 500; }
+/* Q&A: a small entry attached to the talk above it */
+.timeline-qa {
+  margin-top: 0.6rem; padding-left: 0.85rem; border-left: 1px solid var(--rule);
+  font-size: 0.875rem; color: var(--muted);
+}
+.timeline-qa time { font-family: var(--font-mono); }
+.qa-label { color: var(--ink); font-weight: 500; margin-right: 0.35rem; }
+.timeline-item.kind-meal .timeline-title { font-weight: 500; color: var(--muted); }
+/* Demo Lab: highlighted in violet */
+.timeline-item.kind-demo .timeline-body { border-left: 2px solid var(--violet); padding-left: 1rem; }
+.timeline-item.kind-demo .timeline-title { color: var(--violet); }
+.timeline-item.kind-demo::before { background: var(--violet); border-color: var(--violet); }
+.schedule-note { color: var(--muted); font-style: italic; }
+.timeline + .schedule-note { margin-top: 0.5rem; }
 
 /* ---------------------------------------------------------- register */
 .register {

@@ -43,6 +43,7 @@ module.exports = {
   expect: [
     "Five invited talks",
     "A panel discussion on AI",
+    "A Demo Lab of scientific demonstrations and hands-on experiments",
     "Informal conversations and networking",
     "Connect with science and maker communities",
     "Breakfast, lunch and high tea included",

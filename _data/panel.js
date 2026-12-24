@@ -7,7 +7,7 @@ module.exports = {
   question: "Are we really in control of where we are going with AI?",
   description:
     "Artificial intelligence writes, draws, codes, analyses and composes, and increasingly shapes how we work and live. Are we witnessing the beginning of an extraordinary revolution, or rushing towards a future we don't quite understand? Expect opinions, disagreements, uncomfortable questions and, hopefully, a few insights.",
-  time: "5:00 PM – 6:00 PM",
+  // Time comes from _data/schedule.js (programme.panelTime).
   panelists: [
     "Rajendra Belgaumkar",
     "Hitesh Dharamdasani",

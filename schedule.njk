@@ -3,34 +3,35 @@ layout: page.njk
 title: Schedule
 eleventyComputed:
   eyebrow: "{{ site.date.display }}"
-  lede: "{{ site.time.display }} at {{ site.venue.name }}."
+  lede: "{{ site.time.display }} at {{ site.venue.name }}. All times are {{ programme.timezone }}."
 description: Programme for Science Hack Day India 2026, Saturday 26 December 2026.
 ---
-{%- set talksShown = talks | confirmed %}
-{%- set talksPending = talks | pendingCount %}
 <ol class="timeline">
-  {%- for item in schedule.items %}
+  {%- for item in programme.items %}
   <li class="timeline-item kind-{{ item.kind }}">
-    <p class="timeline-time">
-      {%- if item.time %}<time>{{ item.time }}</time>{% if item.end %} – <time>{{ item.end }}</time>{% endif %}
-      {%- else %}<span class="muted">Time TBA</span>{% endif -%}
-    </p>
+    <p class="timeline-time"><time datetime="{{ site.date.iso }}T{{ item.start }}+05:30">{{ item.time }}</time></p>
     <div class="timeline-body">
+      {%- if item.kind == "talk" %}
+      <h2 class="timeline-title"><a href="{{ ('/speakers/#talk-' + item.talk) | url }}">{{ item.title }}</a></h2>
+      <p class="timeline-speaker">{{ item.speaker }}</p>
+      {%- if item.qa %}
+      <p class="timeline-qa"><span class="qa-label">Q&amp;A</span> <time>{{ item.qa }}</time></p>
+      {%- endif %}
+      {%- elif item.kind == "demo" %}
       <h2 class="timeline-title">{{ item.title }}</h2>
-      {%- if item.kind == "talks" %}
-      <ul class="plain-list">
-        {%- for t in talksShown %}
-        <li><strong>{{ t.title }}</strong> · {{ t.speaker }}{% if t.time %} · {{ t.time }}{% endif %}</li>
-        {%- endfor %}
-        {%- if talksPending %}<li class="muted">{{ talksPending }} more {{ "talk" if talksPending == 1 else "talks" }} to be announced</li>{% endif %}
-      </ul>
+      <p>{{ item.description }}</p>
+      <p><a class="link-arrow" href="{{ item.link | url }}">See the demonstrations</a></p>
       {%- elif item.kind == "panel" %}
+      <h2 class="timeline-title"><a href="{{ '/speakers/#panel' | url }}">{{ item.title }}</a></h2>
+      <p>{{ item.subtitle }}</p>
       <p>{{ panel.panelists | join(", ") }}. Moderated by {{ panel.moderator }}.</p>
+      {%- else %}
+      <h2 class="timeline-title">{{ item.title }}</h2>
       {%- endif %}
     </div>
   </li>
   {%- endfor %}
 </ol>
-<p class="muted">{{ schedule.note }}</p>
+<p class="schedule-note">{{ programme.note }}</p>
 
 {% include "register.njk" %}

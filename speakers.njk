@@ -2,35 +2,26 @@
 layout: page.njk
 title: Speakers & Demos
 eyebrow: Meet the minds
-lede: Five invited talks and a panel discussion, all on Saturday, 26 December, at Makerspace Belgaum.
+lede: Five invited talks, a Demo Lab and a panel discussion, all on Saturday, 26 December, at Makerspace Belgaum.
 description: Invited talks and the AI panel discussion at Science Hack Day India 2026.
 ---
-{%- set talksShown = talks | confirmed %}
-{%- set talksPending = talks | pendingCount %}
 <section aria-labelledby="talks">
   <h2 id="talks">Invited talks</h2>
   <ol class="talk-detail-list">
-    {%- for t in talksShown %}
-    <li>
+    {%- for t in programme.talks %}
+    <li id="talk-{{ t.id }}">
+      <p class="talk-time"><time>{{ t.time }}</time>{% if t.qa %} · Q&amp;A {{ t.qa }}{% endif %}</p>
       <p class="talk-speaker">{{ t.speaker }}</p>
       <h3 class="talk-title">{{ t.title }}</h3>
       <p class="talk-summary">{{ t.summary }}</p>
       <p>{{ t.abstract }}</p>
-      {%- if t.time %}<p class="muted">{{ t.time }}</p>{% endif %}
     </li>
     {%- endfor %}
-    {%- if talksPending %}
-    <li class="talk-tba">
-      <p class="talk-speaker">{{ talksPending }} more {{ "talk" if talksPending == 1 else "talks" }}</p>
-      <h3 class="talk-title">To be announced</h3>
-      <p class="muted">Details coming soon.</p>
-    </li>
-    {%- endif %}
   </ol>
 </section>
 
 <section class="panel-feature section" aria-labelledby="panel">
-  <p class="eyebrow">Panel discussion · {{ panel.time }}</p>
+  <p class="eyebrow">Panel discussion · {{ programme.panelTime }}</p>
   <h2 id="panel">{{ panel.title }}</h2>
   <p class="lede">{{ panel.subtitle }} {{ panel.question }}</p>
   <p class="prose">{{ panel.description }}</p>
@@ -48,9 +39,23 @@ description: Invited talks and the AI panel discussion at Science Hack Day India
   </div>
 </section>
 
-<section class="section" aria-labelledby="demos">
-  <h2 id="demos">Demos</h2>
-  <p class="muted">Demo details will be announced here.</p>
+<section class="section demo-feature" id="demos" aria-labelledby="demos-title">
+  <p class="eyebrow">Demo Lab · {{ programme.demo.time }}</p>
+  <h2 id="demos-title">Demonstrations</h2>
+  <p class="lede">{{ programme.demo.description }}</p>
+  {%- if demos | length %}
+  <ul class="demo-list">
+    {%- for d in demos %}
+    <li>
+      <h3 class="talk-title">{% if d.url %}<a href="{{ d.url }}" rel="noopener">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</h3>
+      {%- if d.by %}<p class="talk-speaker">{{ d.by }}</p>{% endif %}
+      <p>{{ d.description }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="muted">The list of demonstrations will be added here.</p>
+  {%- endif %}
 </section>
 
 {% include "register.njk" %}

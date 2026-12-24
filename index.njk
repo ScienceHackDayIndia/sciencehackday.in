@@ -2,8 +2,6 @@
 layout: base.njk
 bodyClass: home
 ---
-{%- set talksShown = talks | confirmed %}
-{%- set talksPending = talks | pendingCount %}
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
@@ -68,28 +66,23 @@ bodyClass: home
 <section class="wrap section" aria-labelledby="minds-title">
   <div class="section-head">
     <h2 id="minds-title">Meet the minds</h2>
-    <a class="link-arrow" href="{{ '/speakers/' | url }}">All talks</a>
+    <a class="link-arrow" href="{{ '/schedule/' | url }}">Full schedule</a>
   </div>
   <ol class="talk-list">
-    {%- for t in talksShown %}
+    {%- for t in programme.talks %}
     <li>
+      <p class="talk-time">{{ t.time }}</p>
       <p class="talk-speaker">{{ t.speaker }}</p>
-      <h3 class="talk-title">{{ t.title }}</h3>
+      <h3 class="talk-title"><a href="{{ ('/speakers/#talk-' + t.id) | url }}">{{ t.title }}</a></h3>
       <p>{{ t.summary }}</p>
     </li>
     {%- endfor %}
-    {%- if talksPending %}
-    <li class="talk-tba">
-      <p class="talk-speaker">{{ talksPending }} more {{ "talk" if talksPending == 1 else "talks" }}</p>
-      <h3 class="talk-title">To be announced</h3>
-    </li>
-    {%- endif %}
   </ol>
 </section>
 
 <section class="wrap section" aria-labelledby="panel-title">
   <div class="panel-feature">
-  <p class="eyebrow">Panel discussion · {{ panel.time }}</p>
+  <p class="eyebrow">Panel discussion · {{ programme.panelTime }}</p>
   <h2 id="panel-title">{{ panel.title }}</h2>
   <p class="lede">{{ panel.subtitle }} {{ panel.question }}</p>
   <p class="people">
