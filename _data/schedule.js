@@ -9,7 +9,7 @@ module.exports = {
   note: "Programme is subject to minor changes.",
   items: [
     { start: "09:00", end: "10:00", kind: "meal", title: "Breakfast & Registration" },
-    { start: "10:00", end: "10:05", kind: "milestone", title: "Introduction & Welcome" },
+    { start: "10:00", end: "10:15", kind: "milestone", title: "Introduction & Welcome" },
     { start: "10:15", end: "11:00", kind: "talk", talk: "bamboo" },
     { start: "11:00", end: "11:15", kind: "break", title: "Break" },
     { start: "11:15", end: "12:00", kind: "talk", talk: "shelter" },
